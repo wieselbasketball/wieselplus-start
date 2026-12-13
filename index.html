@@ -54,18 +54,21 @@
   .card .wer { font-size:13px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
   .card .go { font-weight:600; color:var(--red); font-size:15px; }
 
-  section.mehr { margin-top:48px; display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
-  section.mehr h2 { font-size:30px; font-weight:800; margin-bottom:12px; }
-  ul.punkte { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
-  ul.punkte li { background:var(--card); border-radius:12px; padding:12px 14px; box-shadow:0 1px 2px rgba(0,0,0,.04); display:flex; gap:10px; }
-  ul.punkte li b { color:var(--ink); }
-  ul.punkte li::before { content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--red); margin-top:9px; }
-  .hinweis { color:var(--muted); font-size:15.5px; margin:0 0 14px; }
+  section.zugang { margin-top:48px; }
+  section.zugang h2 { font-size:30px; font-weight:800; margin-bottom:8px; }
+  .zeilen { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
+  .zeile { background:var(--card); border-radius:14px; padding:16px 18px; box-shadow:0 1px 2px rgba(0,0,0,.04); border-top:3px solid var(--red); display:flex; flex-direction:column; gap:6px; }
+  .zeile h3 { font-size:20px; font-weight:800; }
+  .zeile p { margin:0; font-size:15px; color:var(--muted); flex:1; }
+  .zeile p b { color:var(--ink); font-weight:600; }
+  .mini { font-weight:600; color:var(--red); text-decoration:none; font-size:15px; }
+  .hinweis { color:var(--muted); font-size:15.5px; margin:0 0 16px; }
+  .hinweis.klein { font-size:14px; margin:16px 0 0; }
 
   footer { border-top:1px solid var(--line); padding:22px 0 36px; color:var(--muted); font-size:14px; }
   footer .wrap { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; }
   footer a { color:var(--muted); }
-  @media (max-width:720px) { section.mehr { grid-template-columns:1fr; } .hero { padding-bottom:56px; } }
+  @media (max-width:720px) { .hero { padding-bottom:56px; } }
 </style>
 </head>
 <body>
@@ -94,7 +97,7 @@
       <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/></svg></div>
       <div class="wer">Für alle</div>
       <h3>Spielplan &amp; Kampfgericht</h3>
-      <p>Alle Spiele des Vereins, täglich aktuell von basketball-bund.net, mit Hallen und der Einteilung fürs Kampfgericht.</p>
+      <p>Alle Spiele des Vereins, täglich aktuell von basketball-bund.net, mit Hallen. Für Coaches mit der Einteilung fürs Kampfgericht.</p>
       <span class="go">spielplan.wieselplus.de →</span>
     </a>
     <a class="card" href="https://quittung.wieselplus.de/">
@@ -113,23 +116,32 @@
     </a>
   </div>
 
-  <section class="mehr">
-    <div>
-      <h2>So kommst du rein</h2>
-      <p class="hinweis">Die Team-App funktioniert im Browser und als App auf dem Startbildschirm, ohne App Store.</p>
-      <ul class="punkte">
-        <li><span><b>Mit Einladungslink:</b> Dein Trainer schickt dir einen Link. Öffnen, anmelden, Namen eintragen, fertig.</span></li>
-        <li><span><b>Ohne Link:</b> Dein Trainer trägt deine E-Mail im Kader ein. Dann auf app.wieselplus.de mit genau dieser Adresse anmelden.</span></li>
-        <li><span><b>Anmelden</b> mit Google oder mit E-Mail und Passwort. Dein Konto gilt auf allen Geräten.</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Fragen?</h2>
-      <p class="hinweis">Die Anleitung erklärt jede Funktion Schritt für Schritt, für Spieler und Trainer.</p>
-      <div class="cta">
-        <a class="btn" href="https://app.wieselplus.de/hilfe.html">Hilfe &amp; Anleitung</a>
+  <section class="zugang">
+    <h2>So kommst du rein</h2>
+    <p class="hinweis">Jede App hat ihre eigene Anmeldung. Hier steht, wer was braucht.</p>
+    <div class="zeilen">
+      <div class="zeile">
+        <h3>Team-App</h3>
+        <p><b>Eigenes Konto</b> mit Google oder mit E-Mail und Passwort, gilt auf allen Geräten. Dein Trainer schickt dir einen <b>Einladungslink</b> oder trägt deine E-Mail im Kader ein. Läuft im Browser und als App auf dem Startbildschirm.</p>
+        <a class="mini" href="https://app.wieselplus.de/hilfe.html">Anleitung zur Team-App →</a>
+      </div>
+      <div class="zeile">
+        <h3>Spielplan</h3>
+        <p><b>Ohne Anmeldung</b> für alle. Die <b>Kampfgericht-Einteilung</b> sehen Coaches unter dem Coach-Zugang mit dem gemeinsamen Coach-Passwort.</p>
+        <a class="mini" href="https://spielplan.wieselplus.de/coach.html">Coach-Zugang →</a>
+      </div>
+      <div class="zeile">
+        <h3>SR-Quittung</h3>
+        <p><b>Trainer-Passwort</b> eingeben und danach den eigenen Namen wählen. Der Kassenwart hat einen eigenen Zugang.</p>
+        <a class="mini" href="https://quittung.wieselplus.de/">Zur SR-Quittung →</a>
+      </div>
+      <div class="zeile">
+        <h3>Assistr</h3>
+        <p>Eigene Zugangsdaten, die du vom Verein bekommst.</p>
+        <a class="mini" href="http://assistr.weddinger-wiesel.de/">Zu Assistr →</a>
       </div>
     </div>
+    <p class="hinweis klein">Passwort vergessen oder kein Zugang? Melde dich bei deinem Trainer oder beim Vorstand.</p>
   </section>
 </main>
 
